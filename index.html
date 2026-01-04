@@ -1,0 +1,371 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>طبيبي - منصة الاستشارات الطبية</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@300;400;500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css">
+</head>
+<body>
+    <!-- شريط التنقل العلوي -->
+    <nav class="navbar">
+        <div class="container nav-container">
+            <div class="logo">
+                <i class="fas fa-heartbeat logo-icon"></i>
+                <span class="logo-text">طبيبي</span>
+            </div>
+            
+            <ul class="nav-menu">
+                <li><a href="#home" class="nav-link active">الرئيسية</a></li>
+                <li><a href="#features" class="nav-link">المميزات</a></li>
+                <li><a href="#services" class="nav-link">خدماتنا</a></li>
+                <li><a href="#doctors" class="nav-link">الأطباء</a></li>
+                <li><a href="#testimonials" class="nav-link">تقييمات</a></li>
+                <li><a href="#contact" class="nav-link">اتصل بنا</a></li>
+            </ul>
+            
+            <div class="nav-buttons">
+                <a href="pages/login.html" class="btn btn-outline">تسجيل الدخول</a>
+                <a href="pages/register.html" class="btn btn-primary">سجل الآن</a>
+            </div>
+            
+            <button class="hamburger" id="hamburger">
+                <span class="hamburger-line"></span>
+                <span class="hamburger-line"></span>
+                <span class="hamburger-line"></span>
+            </button>
+        </div>
+    </nav>
+
+    <!-- القسم الرئيسي (Hero Section) -->
+    <section class="hero" id="home">
+        <div class="container">
+            <div class="hero-content animateanimated animatefadeInUp">
+                <h1 class="hero-title">استشارات طبية <span class="highlight">أونلاين</span> في أي وقت</h1>
+                <p class="hero-description">
+                    تواصل مع أفضل الأطباء المتخصصين عبر الإنترنت. احصل على استشارات طبية، وصفتك الدوائية، ومتابعة مستمرة من منزلك.
+                </p>
+                <div class="hero-buttons">
+                    <a href="pages/register.html" class="btn btn-primary btn-large">
+                        <i class="fas fa-user-plus"></i> ابدأ رحلتك الصحية
+                    </a>
+                    <a href="#doctors" class="btn btn-secondary btn-large">
+                        <i class="fas fa-search"></i> ابحث عن طبيب
+                    </a>
+                </div>
+                <div class="hero-stats">
+                    <div class="stat">
+                        <h3>500+</h3>
+                        <p>طبيب معتمد</p>
+                    </div>
+                    <div class="stat">
+                        <h3>50,000+</h3>
+                        <p>مريض راضٍ</p>
+                    </div>
+                    <div class="stat">
+                        <h3>24/7</h3>
+                        <p>خدمة متاحة</p>
+                    </div>
+                </div>
+            </div>
+            <div class="hero-image">
+                <img src="https://images.unsplash.com/photo-1576091160399-112ba8d25d1f?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" 
+                     alt="طبيب عن بعد" class="animateanimated animatefadeIn">
+                <div class="floating-card">
+                    <div class="card-icon">
+                        <i class="fas fa-calendar-check"></i>
+                    </div>
+                    <div class="card-content">
+                        <h4>حجز موعد بسيط</h4>
+                        <p>اختر طبيبك وحدد الموعد المناسب</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    <!-- قسم المميزات -->
+    <section class="features" id="features">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">لماذا تختار <span class="highlight">طبيبي</span>؟</h2>
+                <p class="section-subtitle">نقدم لك تجربة رعاية صحية متكاملة من المنزل</p>
+            </div>
+            <div class="features-grid">
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-clock"></i>
+                    </div>
+                    <h3>توفير الوقت</h3>
+                    <p>لا حاجة للانتظار في العيادات. احصل على استشارة في دقائق</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-shield-alt"></i>
+                    </div>
+                    <h3>خصوصية تامة</h3>
+                    <p>محادثاتك مع الأطباء مشفرة وخاصة بنسبة 100%</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-file-prescription"></i>
+                    </div>
+                    <h3>وصفات إلكترونية</h3>
+                    <p>احصل على وصفتك الطبية معتمدة إلكترونياً</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-headset"></i>
+                    </div>
+                    <h3>دعم فني 24/7</h3>
+                    <p>فريق الدعم الفني متاح على مدار الساعة</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- قسم الخدمات -->
+    <section class="services" id="services">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">خدماتنا <span class="highlight">المتكاملة</span></h2>
+                <p class="section-subtitle">نوفر مجموعة متكاملة من الخدمات الصحية</p>
+            </div>
+            <div class="services-grid">
+                <div class="service-card">
+                    <div class="service-image">
+                        <img src="https://images.unsplash.com/photo-1582750433449-648ed127bb54?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="استشارة فيديو">
+                    </div>
+                    <div class="service-content">
+                        <h3>استشارة فيديو</h3>
+                        <p>مكالمة فيديو مباشرة مع طبيبك المختص</p>
+                        <ul class="service-list">
+                            <li><i class="fas fa-check"></i> تواصل مباشر</li>
+                            <li><i class="fas fa-check"></i> فحص مرئي</li>
+                            <li><i class="fas fa-check"></i> متابعة مستمرة</li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="service-card">
+                    <div class="service-image">
+                        <img src="https://images.unsplash.com/photo-1559757148-5c350d0d3c56?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="استشارة صوتية">
+                    </div>
+                    <div class="service-content">
+                        <h3>استشارة صوتية</h3>
+                        <p>مكالمة صوتية مع طبيبك المختص</p>
+                        <ul class="service-list">
+                            <li><i class="fas fa-check"></i> سرية تامة</li>
+                            <li><i class="fas fa-check"></i> توفير بيانات</li>
+                            <li><i class="fas fa-check"></i> تسجيل الاستشارة</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    <!-- قسم الأطباء -->
+    <section class="doctors" id="doctors">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">أطباؤنا <span class="highlight">المتميزون</span></h2>
+                <p class="section-subtitle">تعرف على فريقنا من الأطباء المتخصصين</p>
+            </div>
+            <div class="doctors-grid" id="doctorsContainer">
+                <!-- سيتم تعبئته بواسطة JavaScript -->
+            </div>
+            <div class="text-center">
+                <a href="doctor.html" class="btn btn-primary">عرض جميع الأطباء</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- قسم التقييمات -->
+    <section class="testimonials" id="testimonials">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">ماذا يقول <span class="highlight">مرضانا</span>؟</h2>
+                <p class="section-subtitle">آراء وتقييمات المرضى الذين استفادوا من خدماتنا</p>
+            </div>
+            <div class="testimonials-slider">
+                <div class="testimonial-card">
+                    <div class="testimonial-rating">
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                    </div>
+                    <p class="testimonial-text">
+                        "تجربة رائعة! الطبيب كان محترفاً جداً وساعدني في تشخيص حالتي بدقة. أوصي بهذه الخدمة للجميع."
+                    </p>
+                    <div class="testimonial-author">
+                        <img src="https://randomuser.me/api/portraits/men/32.jpg" alt="محمد">
+                        <div>
+                            <h4>محمد أحمد</h4>
+                            <p>مريض سابق</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="testimonial-card">
+                    <div class="testimonial-rating">
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star-half-alt"></i>
+                    </div>
+                    <p class="testimonial-text">
+                        "الخدمة ممتازة وتوفر كثيراً من الوقت والجهد. الطبيب كان متعاوناً وشرح لي كل شيء بالتفصيل."
+                    </p>
+                    <div class="testimonial-author">
+                        <img src="https://randomuser.me/api/portraits/women/44.jpg" alt="سارة">
+                        <div>
+                            <h4>سارة خالد</h4>
+                            <p>مريضة سابقة</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- قسم التطبيق -->
+    <section class="app-section">
+        <div class="container">
+            <div class="app-content">
+                <div class="app-info">
+                    <h2>حمل تطبيق <span class="highlight">طبيبي</span> الآن</h2>
+                    <p>استمتع بتجربة أفضل مع تطبيقنا الموبايل. احجز مواعيدك، تابع استشاراتك، وتواصل مع أطبائك من خلال تطبيق سهل الاستخدام.</p>
+                    <div class="app-buttons">
+                        <a href="#" class="app-store">
+                            <i class="fab fa-apple"></i>
+                            <div>
+                                <span>حمله من</span>
+                                <strong>App Store</strong>
+                            </div>
+                        </a>
+                        <a href="#" class="play-store">
+                            <i class="fab fa-google-play"></i>
+                            <div>
+                                <span>حمله من</span>
+                                <strong>Google Play</strong>
+                            </div>
+                        </a>
+                    </div>
+                </div>
+                <div class="app-image">
+                    <img src="https://images.unsplash.com/photo-1559757175-0eb30cd8c063?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="تطبيق طبيبي">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- قسم اتصل بنا -->
+    <section class="contact" id="contact">
+        <div class="container">
+            <div class="contact-grid">
+                <div class="contact-info">
+                    <h3>تواصل معنا</h3>
+                    <p>نحن هنا لمساعدتك في أي وقت. لا تتردد في التواصل معنا لأي استفسار.</p>
+                    <div class="contact-details">
+                        <div class="contact-item">
+                            <i class="fas fa-map-marker-alt"></i>
+                               <div>
+                                <h4>العنوان</h4>
+                                <p> حلب ، الجمهورية العربية السورية
+
+                                </p>
+                               </div>
+                            
+                            </div>
+                        <div class="contact-item">
+                            <i class="fas fa-phone"></i>
+                            <div>
+                                <h4>الهاتف</h4>
+                                <p> +963 959035127 </p>
+                            </div>
+                        </div>
+                        <div class="contact-item">
+                            <i class="fas fa-envelope"></i>
+                            <div>
+                                <h4>البريد الإلكتروني</h4>
+                                <p>yaman99@gmail.com</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="contact-form">
+                    <h3>أرسل رسالة</h3>
+                    <form id="contactForm">
+                        <div class="form-group">
+                            <input type="text" placeholder="الاسم الكامل" required>
+                        </div>
+                        <div class="form-group">
+                            <input type="email" placeholder="البريد الإلكتروني" required>
+                        </div>
+                        <div class="form-group">
+                            <input type="text" placeholder="الموضوع" required>
+                        </div>
+                        <div class="form-group">
+                            <textarea placeholder="رسالتك" rows="5" required></textarea>
+                        </div>
+                        <button type="submit" class="btn btn-primary">إرسال الرسالة</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- الفوتر -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-logo">
+                    <i class="fas fa-heartbeat"></i>
+                    <span>طبيبي</span>
+                </div>
+                <div class="footer-links">
+                    <div class="footer-column">
+                        <h4>روابط سريعة</h4>
+                        <a href="#home">الرئيسية</a>
+                        <a href="#services">خدماتنا</a>
+                        <a href="#doctors">الأطباء</a>
+                        <a href="#testimonials">التقييمات</a>
+                    </div>
+                    <div class="footer-column">
+                        <h4>الخدمات</h4>
+                        <a href="#">استشارة فيديو</a>
+                        <a href="#">استشارة صوتية</a>
+                        <a href="#">حجز مواعيد</a>
+                        <a href="#">الأسئلة الشائعة</a>
+                    </div>
+                    <div class="footer-column">
+                        <h4>القوانين</h4>
+                        <a href="#">سياسة الخصوصية</a>
+                        <a href="#">شروط الاستخدام</a>
+                        <a href="#">سياسة الاسترجاع</a>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2025 طبيبي. جميع الحقوق محفوظة.</p>
+                <div class="social-icons">
+                    <a href="#"><i class="fab fa-facebook"></i></a>
+                    <a href="#"><i class="fab fa-twitter"></i></a>
+                    <a href="#"><i class="fab fa-instagram"></i></a>
+                    <a href="#"><i class="fab fa-linkedin"></i></a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- زر العودة للأعلى -->
+    <button class="back-to-top" id="backToTop">
+        <i class="fas fa-arrow-up"></i>
+    </button>
+
+    <script src="js/main.js"></script>
+</body>
+</html>

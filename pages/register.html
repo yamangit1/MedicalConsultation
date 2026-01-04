@@ -1,0 +1,511 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>إنشاء حساب - طبيبي</title>
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/auth.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@300;400;500;700&display=swap" rel="stylesheet">
+    <style>
+        .hidden {
+            display: none;
+        }
+        
+        .dynamic-fields {
+            animation: fadeIn 0.5s ease;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(-10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .blood-group-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 10px;
+            margin-top: 10px;
+        }
+        
+        .blood-group-option {
+            padding: 12px;
+            border: 2px solid #ddd;
+            border-radius: 8px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            background: white;
+        }
+        
+        .blood-group-option:hover {
+            border-color: #2E8B57;
+            background: #f0f9f4;
+        }
+        
+        .blood-group-option.selected {
+            border-color: #2E8B57;
+            background: #2E8B57;
+            color: white;
+        }
+        
+        .specialization-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 10px;
+            margin-top: 10px;
+            max-height: 300px;
+            overflow-y: auto;
+            padding: 5px;
+        }
+        
+        .specialization-option {
+            padding: 10px;
+            border: 1px solid #ddd;
+            border-radius: 6px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            background: white;
+            font-size: 0.9rem;
+        }
+        
+        .specialization-option:hover {
+            border-color: #2E8B57;
+            background: #f0f9f4;
+        }
+        
+        .specialization-option.selected {
+            border-color: #2E8B57;
+            background: #2E8B57;
+            color: white;
+        }
+    </style>
+</head>
+<body class="auth-page">
+    <div class="auth-container">
+        <div class="auth-card">
+            <div class="auth-header">
+                <a href="../index.html" class="auth-logo">
+                    <i class="fas fa-heartbeat"></i>
+                    <span>طبيبي</span>
+                </a>
+                <h2>إنشاء حساب جديد</h2>
+                <p>انضم إلى مجتمع طبيبي وابدأ رحلتك الصحية</p>
+            </div>
+            
+            <form class="auth-form" id="registerForm">
+                <!-- المعلومات الأساسية -->
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="firstName">الاسم الأول *</label>
+                        <div class="input-group">
+                            <i class="fas fa-user"></i>
+                            <input type="text" id="firstName" required>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label for="lastName">اسم العائلة *</label>
+                        <div class="input-group">
+                            <i class="fas fa-user"></i>
+                            <input type="text" id="lastName" required>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="form-group">
+                    <label for="email">البريد الإلكتروني *</label>
+                    <div class="input-group">
+                        <i class="fas fa-envelope"></i>
+                        <input type="email" id="email" required>
+                    </div>
+                </div>
+                
+                <div class="form-group">
+                    <label for="phone">رقم الهاتف *</label>
+                    <div class="input-group">
+                        <i class="fas fa-phone"></i>
+                        <input type="tel" id="phone" required>
+                    </div>
+                </div>
+                
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="password">كلمة المرور *</label>
+                        <div class="input-group">
+                            <i class="fas fa-lock"></i>
+                            <input type="password" id="password" required>
+                            <button type="button" class="toggle-password">
+                                <i class="fas fa-eye"></i>
+                            </button>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label for="confirmPassword">تأكيد كلمة المرور *</label>
+                        <div class="input-group">
+                            <i class="fas fa-lock"></i>
+                            <input type="password" id="confirmPassword" required>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="form-group">
+                    <label for="dateOfBirth">تاريخ الميلاد *</label>
+                    <div class="input-group">
+                        <i class="fas fa-calendar"></i>
+                        <input type="date" id="dateOfBirth" required>
+                    </div>
+                </div>
+                
+                <div class="form-group">
+                    <label for="gender">الجنس *</label>
+                    <div class="input-group">
+                        <i class="fas fa-venus-mars"></i>
+                        <select id="gender" required>
+                            <option value=" ">  اختر الجنس</option>
+                            <option value="male">ذكر</option>
+                            <option value="female">أنثى</option>
+                        </select>
+                    </div>
+                </div>
+                
+                <!-- نوع الحساب -->
+                <div class="form-group">
+                    <label for="userType">نوع الحساب *</label>
+                    <div class="input-group">
+                        <i class="fas fa-user-md"></i>
+                        <select id="userType" required onchange="toggleUserTypeFields()">
+                            <option value="">اختر نوع الحساب</option>
+                            <option value="patient">مريض</option>
+                            <option value="doctor">طبيب</option>
+                        </select>
+                    </div>
+                </div>
+                
+                <!-- حقول المريض (تظهر فقط إذا تم اختيار "مريض") -->
+                <div id="patientFields" class="dynamic-fields hidden">
+                    <h3 style="color: #2E8B57; margin-bottom: 20px; padding-bottom: 10px; border-bottom: 2px solid #2E8B57;">
+                        <i class="fas fa-user-injured"></i> معلومات المريض
+                    </h3>
+                    
+                    <div class="form-group">
+                        <label for="bloodGroup">زمرة الدم *</label>
+                        <div class="input-group">
+                            <i class="fas fa-tint"></i>
+                            <select id="bloodGroup" onchange="toggleBloodTypeOptions()">
+                                <option value="">اختر زمرة الدم</option>
+                                <option value="A">A</option>
+                                <option value="B">B</option>
+                                <option value="AB">AB</option>
+                                <option value="O">O</option>
+                            </select>
+                        </div>
+                    </div>
+                    
+                    <!-- خيارات نوع الدم الإيجابي/السلبي -->
+                    <div id="bloodTypeOptions" class="hidden">
+                        <label style="display: block; margin-bottom: 10px; color: #666;">اختر نوع الدم:</label>
+                        <div class="blood-group-grid">
+                            <div class="blood-group-option" onclick="selectBloodType('+')">
+                                <i class="fas fa-plus-circle"></i>
+                                <span>إيجابي (+)</span>
+                            </div>
+                            <div class="blood-group-option" onclick="selectBloodType('-')">
+                                <i class="fas fa-minus-circle"></i>
+                                <span>سلبي (-)</span>
+                            </div>
+                        </div>
+                        <input type="hidden" id="bloodType" value="">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="symptoms">الأعراض (اختياري)</label>
+                        <div class="input-group">
+                            <i class="fas fa-stethoscope"></i>
+                            <textarea id="symptoms" rows="3" placeholder="اذكر الأعراض التي تعاني منها"></textarea>
+                        </div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="chronicDiseases">أمراض مزمنة (اختياري)</label>
+                        <div class="input-group">
+                            <i class="fas fa-heartbeat"></i>
+                            <textarea id="chronicDiseases" rows="3" placeholder="اذكر الأمراض المزمنة إن وجدت"></textarea>
+                        </div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="previousSurgeries">عمليات جراحية سابقة (اختياري)</label>
+                        <div class="input-group">
+                            <i class="fas fa-procedures"></i>
+                            <textarea id="previousSurgeries" rows="3" placeholder="اذكر العمليات الجراحية السابقة إن وجدت"></textarea>
+                        </div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="allergies">الحساسيات (اختياري)</label>
+                        <div class="input-group">
+                            <i class="fas fa-allergies"></i>
+                            <textarea id="allergies" rows="2" placeholder="اذكر أنواع الحساسية إن وجدت"></textarea>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- حقول الطبيب (تظهر فقط إذا تم اختيار "طبيب") -->
+                <div id="doctorFields" class="dynamic-fields hidden">
+                    <h3 style="color: #2E8B57; margin-bottom: 20px; padding-bottom: 10px; border-bottom: 2px solid #2E8B57;">
+                        <i class="fas fa-user-md"></i> معلومات الطبيب
+                    </h3>
+                    
+                    <div class="form-group">
+                        <label for="specialization">الاختصاص الطبي *</label>
+                        <div class="input-group">
+                            <i class="fas fa-stethoscope"></i>
+                            <select id="specialization" onchange="showSpecializationInput()">
+                                <option value="">اختر الاختصاص</option>
+                                <option value="cardiology">أمراض القلب</option>
+                                <option value="neurology">طب الأعصاب</option>
+                                <option value="pediatrics">طب الأطفال</option>
+                                <option value="orthopedics">طب العظام</option>
+                                <option value="dermatology">الأمراض الجلدية</option>
+                                <option value="ophthalmology">طب العيون</option>
+                                <option value="psychiatry">الأمراض النفسية</option>
+                                <option value="surgery">الجراحة العامة</option>
+                                <option value="internal_medicine">الباطنية</option>
+                                <option value="other">اختصاص آخر</option>
+                            </select>
+                        </div>
+                    </div>
+                    
+                    <!-- حقل الإدخال إذا اختار "اختصاص آخر" -->
+                    <div id="otherSpecializationField" class="form-group hidden">
+                        <label for="otherSpecialization">الرجاء تحديد الاختصاص *</label>
+                        <div class="input-group">
+                            <i class="fas fa-notes-medical"></i>
+                            <input type="text" id="otherSpecialization" placeholder="أدخل الاختصاص الطبي">
+                        </div>
+                    </div>
+                    
+                    <!-- قائمة الخيارات التفصيلية -->
+                    <div class="form-group">
+                        <label>اختر من القائمة التفصيلية (اختياري):</label>
+                        <div class="specialization-grid" id="detailedSpecializations">
+                            <!-- سيتم تعبئتها بواسطة JavaScript -->
+                        </div>
+                        <input type="hidden" id="selectedSpecialization" value="">
+                    </div>
+                    
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="yearsOfExperience">عدد سنوات الخبرة *</label>
+                            <div class="input-group">
+                                <i class="fas fa-briefcase"></i>
+                                <input type="number" id="yearsOfExperience" min="0" max="50" placeholder="مثال: 5">
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label for="consultationFee">رسوم الاستشارة (ليرة) *</label>
+                            <div class="input-group">
+                                <i class="fas fa-money-bill-wave"></i>
+                                <input type="number" id="consultationFee" min="0" placeholder="مثال: 200">
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="medicalLicense">رقم الرخصة الطبية *</label>
+                        <div class="input-group">
+                            <i class="fas fa-id-card"></i>
+                            <input type="text" id="medicalLicense" placeholder="رقم الرخصة">
+                        </div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="university">الجامعة / الكلية *</label>
+                        <div class="input-group">
+                            <i class="fas fa-university"></i>
+                            <input type="text" id="university" placeholder="اسم الجامعة">
+                        </div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="graduationYear">سنة التخرج *</label>
+                        <div class="input-group">
+                            <i class="fas fa-graduation-cap"></i>
+                            <input type="number" id="graduationYear" min="1950" max="2024" placeholder="مثال: 2015">
+                        </div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="bio">السيرة الذاتية *</label>
+                        <div class="input-group">
+                            <i class="fas fa-file-medical"></i>
+                            <textarea id="bio" rows="4" placeholder="اكتب نبذة عن خبرتك ومؤهلاتك"></textarea>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- شروط الخصوصية -->
+                <div class="form-group checkbox">
+                    <input type="checkbox" id="terms" required>
+                    <label for="terms">أوافق على <a href="#">شروط الاستخدام</a> و <a href="#">سياسة الخصوصية</a> *</label>
+                </div>
+                
+                <!-- رسالة البيانات المخزنة -->
+                <div class="privacy-notice">
+                    <i class="fas fa-shield-alt"></i>
+                    <small>بياناتك الطبية مخزنة بشكل آمن ومشفرة ولا يتم مشاركتها مع أي طرف ثالث.</small>
+                </div>
+                
+                <button  type="submit" class="btn btn-primary btn-block">
+                    <i class="fas fa-user-plus"></i> إنشاء حساب
+                </button>
+                
+                <div class="auth-footer">
+                    <p>لديك حساب بالفعل؟ <a href="login.html">سجل الدخول</a></p>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script src="../js/auth.js"></script>
+    <script>
+        // معالجة إرسال النموذج والتوجيه
+        document.getElementById('registerForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const userType = document.getElementById('userType').value;
+            
+            if (userType === 'patient') {
+                window.location.href = 'patin_waitnig.html';
+            } else if (userType === 'doctor') {
+                window.location.href = 'doctor_waiting.html';
+            } else {
+                alert('الرجاء اختيار نوع الحساب');
+            }
+        });
+
+        // قائمة الاختصاصات الطبية الكاملة
+        const specializations = [
+            "سمعيات", "علاج حساسية", "أمراض ذكورة", "القلب", "جراحة القلب والأوعية الدموية",
+            "طبيب أعصاب", "طبيب أسنان", "أمراض جلدية", "غدد صماء", "أمراض الجهاز الهضمي",
+            "أمراض نسائية", "أمراض نفسية", "أمراض الدم", "أمراض الكبد", "طبيب مناعة",
+            "طبيب باطني", "طبيب حديثي الولادة", "طبيب العظام", "طبيب أطفال", "جراح تجميل",
+            "بيطري", "مسالك بولية", "روماتيزم", "عيون", "أورام"
+        ];
+        
+        // توليد قائمة الاختصاصات التفصيلية
+        function generateSpecializationOptions() {
+            const container = document.getElementById('detailedSpecializations');
+            if (!container) return;
+            
+            container.innerHTML = '';
+            specializations.forEach(spec => {
+                const div = document.createElement('div');
+                div.className = 'specialization-option';
+                div.innerHTML =`
+                    <i class="fas fa-check-circle"></i>
+                    <span>${spec}</span> 
+                    `
+                ;
+                div.onclick = () => selectSpecialization(spec, div);
+                container.appendChild(div);
+            });
+        }
+        
+        // اختيار الاختصاص
+        function selectSpecialization(spec, element) {
+            // إزالة التحديد من جميع العناصر
+            document.querySelectorAll('.specialization-option').forEach(el => {
+                el.classList.remove('selected');
+            });
+            
+            // إضافة التحديد للعنصر الحالي
+            element.classList.add('selected');
+            
+            // تحديث الحقل المخفي
+            document.getElementById('selectedSpecialization').value = spec;
+            
+            // تحديث حقل الاختصاص الرئيسي إذا كان فارغاً
+            const mainSelect = document.getElementById('specialization');
+            if (!mainSelect.value) {
+                mainSelect.value = 'other';
+                document.getElementById('otherSpecialization').value = spec;
+            }
+        }
+        
+        // تبديل حقول نوع المستخدم
+        function toggleUserTypeFields() {
+            const userType = document.getElementById('userType').value;
+            const patientFields = document.getElementById('patientFields');
+            const doctorFields = document.getElementById('doctorFields');
+            
+            // إخفاء جميع الحقول أولاً
+            patientFields.classList.add('hidden');
+            doctorFields.classList.add('hidden');
+            
+            // إظهار الحقول المناسبة
+            if (userType === 'patient') {
+                patientFields.classList.remove('hidden');
+                generateSpecializationOptions(); // استعد للطبيب عندما يتغير
+            } else if (userType === 'doctor') {
+                doctorFields.classList.remove('hidden');
+                generateSpecializationOptions(); // توليد قائمة الاختصاصات
+            }
+        }
+        
+        // إظهار خيارات نوع الدم
+        function toggleBloodTypeOptions() {
+            const bloodGroup = document.getElementById('bloodGroup').value;
+            const bloodTypeOptions = document.getElementById('bloodTypeOptions');
+            
+            if (bloodGroup) {
+                bloodTypeOptions.classList.remove('hidden');
+            } else {
+                bloodTypeOptions.classList.add('hidden');
+            }
+        }
+        
+        // اختيار نوع الدم (+/-)
+        function selectBloodType(type) {
+            const bloodGroup = document.getElementById('bloodGroup').value;
+            if (!bloodGroup) return;
+            
+            const options = document.querySelectorAll('.blood-group-option');
+            options.forEach(opt => opt.classList.remove('selected'));
+            
+            // تحديد الخيار المختار
+            const selectedOption = type === '+' ? options[0] : options[1];
+            selectedOption.classList.add('selected');
+            
+            // تحديث الحقل المخفي
+            document.getElementById('bloodType').value = type;
+            
+            // تحديث حقل الاختصاص إذا كان فارغاً
+            const specField = document.getElementById('specialization');
+            if (specField && specField.value === 'other') {
+                document.getElementById('otherSpecializationField').classList.remove('hidden');
+            }
+        }
+        
+        // إظهار حقل الإدخال لاختصاص آخر
+        function showSpecializationInput() {
+            const spec = document.getElementById('specialization').value;
+            const otherField = document.getElementById('otherSpecializationField');
+            
+            if (spec === 'other') {
+                otherField.classList.remove('hidden');
+            } else {
+                otherField.classList.add('hidden');
+            }
+        }
+        
+        // تهيئة الصفحة عند التحميل
+        document.addEventListener('DOMContentLoaded', function() {
+            generateSpecializationOptions();
+            toggleUserTypeFields(); // إظهار/إخفاء الحقول حسب الاختيار الحالي
+        });
+    </script>
+</body>
+</html>

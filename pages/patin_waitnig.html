@@ -1,0 +1,658 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>مرحباً بك - طبيبي</title>
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/auth.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@300;400;500;700&display=swap" rel="stylesheet">
+    <style>
+        /* أنماط خاصة بصفحة الترحيب */
+        .welcome-container {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            background: linear-gradient(135deg, #f0f9f4 0%, #e3f2e9 100%);
+        }
+        
+        .welcome-card {
+            background: white;
+            border-radius: 20px;
+            padding: 40px;
+            text-align: center;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            max-width: 600px;
+            width: 100%;
+            animation: fadeInUp 0.5s ease;
+        }
+        
+        .welcome-icon {
+            width: 100px;
+            height: 100px;
+            background: linear-gradient(135deg, #2E8B57, #4CAF8F);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 30px;
+            color: white;
+            font-size: 3rem;
+        }
+        
+        .welcome-title {
+            color: #2E8B57;
+            margin-bottom: 15px;
+            font-size: 2rem;
+        }
+        
+        .welcome-subtitle {
+            color: #666;
+            font-size: 1.2rem;
+            margin-bottom: 10px;
+        }
+        
+        .welcome-message {
+            color: #666;
+            line-height: 1.6;
+            margin-bottom: 30px;
+            font-size: 1.1rem;
+        }
+        
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            margin: 30px 0;
+            text-align: right;
+        }
+        
+        .feature-box {
+            background: #f8f9fa;
+            padding: 20px;
+            border-radius: 12px;
+            border: 2px solid #e9ecef;
+            transition: all 0.3s ease;
+        }
+        
+        .feature-box:hover {
+            border-color: #2E8B57;
+            transform: translateY(-5px);
+            box-shadow: 0 5px 15px rgba(46, 139, 87, 0.1);
+        }
+        
+        .feature-icon {
+            width: 60px;
+            height: 60px;
+            background: rgba(46, 139, 87, 0.1);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 15px;
+            color: #2E8B57;
+            font-size: 1.8rem;
+        }
+        
+        .feature-title {
+            color: #2E8B57;
+            margin-bottom: 10px;
+            font-size: 1.2rem;
+        }
+        
+        .feature-description {
+            color: #666;
+            font-size: 0.95rem;
+            line-height: 1.5;
+        }
+        
+        .patient-info-card {
+            background: #e8f5e9;
+            padding: 25px;
+            border-radius: 15px;
+            margin: 25px 0;
+            border-right: 5px solid #2E8B57;
+            text-align: right;
+        }
+        
+        .info-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 10px 0;
+            border-bottom: 1px solid rgba(46, 139, 87, 0.1);
+        }
+        
+        .info-item:last-child {
+            border-bottom: none;
+        }
+        .info-label {
+            color: #2E8B57;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .info-value {
+            color: #333;
+            font-weight: 500;
+        }
+        
+        .action-buttons {
+            display: flex;
+            gap: 15px;
+            justify-content: center;
+            margin-top: 30px;
+            flex-wrap: wrap;
+        }
+        
+        .btn-action {
+            padding: 15px 30px;
+            border-radius: 10px;
+            text-decoration: none;
+            font-weight: 600;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            transition: all 0.3s ease;
+            min-width: 200px;
+        }
+        
+        .btn-primary-action {
+            background: #2E8B57;
+            color: white;
+        }
+        
+        .btn-primary-action:hover {
+            background: #1E6B47;
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(46, 139, 87, 0.3);
+        }
+        
+        .btn-secondary-action {
+            background: white;
+            color: #2E8B57;
+            border: 2px solid #2E8B57;
+        }
+        
+        .btn-secondary-action:hover {
+            background: #2E8B57;
+            color: white;
+            transform: translateY(-3px);
+        }
+        
+        .countdown-container {
+            background: linear-gradient(135deg, #2E8B57, #4CAF8F);
+            color: white;
+            padding: 20px;
+            border-radius: 15px;
+            margin: 25px 0;
+        }
+        
+        .countdown-title {
+            margin-bottom: 15px;
+            font-size: 1.3rem;
+        }
+        
+        .countdown {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+        }
+        
+        .countdown-item {
+            text-align: center;
+            background: rgba(255, 255, 255, 0.2);
+            padding: 15px;
+            border-radius: 10px;
+            min-width: 80px;
+        }
+        
+        .countdown-number {
+            font-size: 2rem;
+            font-weight: bold;
+            display: block;
+        }
+        
+        .countdown-label {
+            font-size: 0.9rem;
+            opacity: 0.9;
+        }
+        
+        .health-tips {
+            background: #f8f9fa;
+            padding: 20px;
+            border-radius: 12px;
+            margin: 25px 0;
+            text-align: right;
+        }
+        
+        .health-tips h3 {
+            color: #2E8B57;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .tips-list {
+            list-style: none;
+            padding: 0;
+        }
+        
+        .tips-list li {
+            padding: 10px 0;
+            border-bottom: 1px solid #e9ecef;
+            display: flex;
+            align-items: flex-start;
+            gap: 10px;
+        }
+        
+        .tips-list li:last-child {
+            border-bottom: none;
+        }
+        
+        .tips-list i {
+            color: #2E8B57;
+            margin-top: 3px;
+        }
+        
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+            100% { transform: scale(1); }
+        }
+        
+        .pulse {
+            animation: pulse 2s infinite;
+        }
+        
+        @media (max-width: 768px) {
+            .welcome-card {
+                padding: 25px;
+            }
+            
+            .action-buttons {
+                flex-direction: column;
+            }
+            
+            .btn-action {
+                min-width: 100%;
+            }
+            
+            .countdown {
+                flex-wrap: wrap;
+            }
+            
+            .countdown-item {
+                min-width: 70px;
+                flex: 1;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="welcome-container">
+        <div class="welcome-card">
+            <!-- أيقونة الترحيب -->
+            <div class="welcome-icon pulse">
+                <i class="fas fa-heartbeat"></i>
+            </div>
+            
+            <!-- عنوان الترحيب -->
+            <h1 class="welcome-title">مرحباً بك في عائلتنا الصحية! 👋</h1>
+            <h2 class="welcome-subtitle">حسابك جاهز للاستخدام الآن</h2>
+            
+            <!-- رسالة الترحيب -->
+            <div class="welcome-message">
+                <p>نحن سعداء بانضمامك إلى منصة "طبيبي". الآن يمكنك الاستفادة من جميع خدماتنا الطبية المتكاملة.</p>
+                <p>لقد تم إنشاء ملفك الطبي الشخصي بنجاح، وبياناتك الطبية مخزنة بشكل آمن ومشفرة.</p>
+            </div>
+            
+            <!-- معلومات المريض -->
+            <div class="patient-info-card" id="patientInfoCard">
+                <h3 style="color: #2E8B57; margin-bottom: 20px; text-align: center;">
+                    <i class="fas fa-user-injured"></i> ملفك الطبي الشخصي
+                </h3>
+                <div class="info-item">
+                    <div class="info-label">
+                        <i class="fas fa-user"></i>
+                        <span>اسم المريض:</span>
+                    </div>
+                    <div class="info-value" id="patientName">جارٍ التحميل...</div>
+                </div>
+                <div class="info-item">
+                    <div class="info-label">
+                        <i class="fas fa-id-card"></i>
+                        <span>رقم العضوية:</span>
+                    </div>
+                    <div class="info-value" id="patientId">جارٍ التحميل...</div>
+                </div>
+                <div class="info-item">
+                    <div class="info-label">
+                        <i class="fas fa-tint"></i>
+                        <span>زمرة الدم:</span>
+                    </div>
+                    <div class="info-value" id="bloodGroup">جارٍ التحميل...</div>
+                </div>
+                <div class="info-item">
+                    <div class="info-label">
+                        <i class="fas fa-calendar"></i>
+                        <span>تاريخ التسجيل:</span>
+                    </div>
+                    <div class="info-value" id="registrationDate">جارٍ التحميل...</div>
+                </div>
+            </div>
+            
+            <!-- المميزات المتاحة -->
+            <div class="features-grid">
+                <div class="feature-box">
+                    <div class="feature-icon">
+                        <i class="fas fa-video"></i>
+                    </div>
+                    <h4 class="feature-title">استشارات طبية أونلاين</h4>
+                    <p class="feature-description">تواصل مع أفضل الأطباء عبر مكالمات فيديو مباشرة من منزلك</p>
+                </div>
+                
+                <div class="feature-box">
+                    <div class="feature-icon">
+                        <i class="fas fa-calendar-check"></i>
+                    </div>
+                    <h4 class="feature-title">حجز مواعيد إلكتروني</h4>
+                    <p class="feature-description">احجز مواعيدك مع الأطباء في أي وقت يناسبك</p>
+                </div>
+                
+                <div class="feature-box">
+                    <div class="feature-icon">
+                        <i class="fas fa-file-prescription"></i>
+                        </div>
+                    <h4 class="feature-title">وصفات طبية رقمية</h4>
+                    <p class="feature-description">احصل على وصفاتك الطبية معتمدة إلكترونياً</p>
+                </div>
+                
+                <div class="feature-box">
+                    <div class="feature-icon">
+                        <i class="fas fa-history"></i>
+                    </div>
+                    <h4 class="feature-title">سجل طبي متكامل</h4>
+                    <p class="feature-description">احتفظ بسجلك الطبي الكامل في مكان واحد</p>
+                </div>
+            </div>
+            
+            <!-- العد التنازلي للجلسة الأولى -->
+            <div class="countdown-container">
+                <h3 class="countdown-title">
+                    <i class="fas fa-clock"></i> ابدأ رحلتك الصحية الآن
+                </h3>
+                <div class="countdown">
+                    <div class="countdown-item">
+                        <span class="countdown-number" id="countdownDays">0</span>
+                        <span class="countdown-label">أيام</span>
+                    </div>
+                    <div class="countdown-item">
+                        <span class="countdown-number" id="countdownHours">0</span>
+                        <span class="countdown-label">ساعات</span>
+                    </div>
+                    <div class="countdown-item">
+                        <span class="countdown-number" id="countdownMinutes">0</span>
+                        <span class="countdown-label">دقائق</span>
+                    </div>
+                    <div class="countdown-item">
+                        <span class="countdown-number" id="countdownSeconds">0</span>
+                        <span class="countdown-label">ثواني</span>
+                    </div>
+                </div>
+                <p style="margin-top: 15px; opacity: 0.9; font-size: 0.9rem;">
+                    احصل على استشارتك الأولى مجاناً خلال الـ 24 ساعة القادمة!
+                </p>
+            </div>
+            
+            <!-- نصائح صحية -->
+            <div class="health-tips">
+                <h3><i class="fas fa-lightbulb"></i> نصائح لبداية صحية</h3>
+                <ul class="tips-list">
+                    <li>
+                        <i class="fas fa-check-circle"></i>
+                        <span>قم بتحديث ملفك الطبي بالمعلومات الدقيقة</span>
+                    </li>
+                    <li>
+                        <i class="fas fa-check-circle"></i>
+                        <span>احتفظ بنسخة من جميع وصفاتك الطبية</span>
+                    </li>
+                    <li>
+                        <i class="fas fa-check-circle"></i>
+                        <span>حدد مواعيد المتابعة الدورية مع طبيبك</span>
+                    </li>
+                    <li>
+                        <i class="fas fa-check-circle"></i>
+                        <span>استخدم التذكيرات لأخذ الأدوية في مواعيدها</span>
+                    </li>
+                </ul>
+            </div>
+            
+            <!-- أزرار الإجراءات -->
+            <div class="action-buttons">
+                <a href="../index.html" class="btn-action btn-primary-action">
+                    <i class="fas fa-home"></i> الذهاب للرئيسية
+                </a>
+
+            </div>
+            
+            <!-- معلومات إضافية -->
+            <div style="margin-top: 30px; padding-top: 20px; border-top: 1px solid #e9ecef;">
+                <p style="color: #666; font-size: 0.9rem;">
+                    <i class="fas fa-shield-alt"></i> جميع بياناتك الطبية مخزنة بشكل آمن ومشفرة وفقاً لأعلى معايير الخصوصية.
+                </p>
+                <p style="color: #666; font-size: 0.9rem; margin-top: 10px;">
+                    <i class="fas fa-headset"></i> لديك استفسار؟ <a href="contact.html" style="color: #2E8B57; text-decoration: none;">اتصل بفريق الدعم</a>
+                </p>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // بيانات المريض الافتراضية (سيتم استبدالها ببيانات حقيقية من localStorage)
+        let patientData = {
+            name: "محمد أحمد",
+            id: "PAT-2024-00123",
+            bloodGroup: "A+",
+            registrationDate: new Date().toLocaleDateString('ar-SA'),
+            email: "patient@example.com",
+            phone: "+966 50 123 4567"
+        };
+
+        // تحميل بيانات المريض من localStorage
+        document.addEventListener('DOMContentLoaded', function() {
+            console.log('تم تحميل صفحة ترحيب المريض');
+            
+            try {
+                // محاولة جلب بيانات المريض من localStorage
+                const savedUser = localStorage.getItem('currentUser');
+                if (savedUser) {
+                    const userData = JSON.parse(savedUser);
+                    if (userData.userType === 'patient') {
+                        patientData = {
+                            name:` ${userData.firstName} ${userData.lastName}`,
+                            id: userData.id ||` PAT-${Date.now().toString().substr(5, 6)}`,
+                            bloodGroup: userData.fullBloodGroup || "غير محدد",
+                            registrationDate: new Date().toLocaleDateString('ar-SA'),
+                            email: userData.email,
+                            phone: userData.phone
+                        };
+                        console.log('تم تحميل بيانات المريض:', patientData);
+                    }
+                }
+                
+                // تحديث واجهة المستخدم ببيانات المريض
+                updatePatientInfo();
+                
+                // بدء العد التنازلي
+                startCountdown();
+                
+                // إضافة تأثيرات
+                setupAnimations();
+                
+            } catch (error) {
+                console.error('خطأ في تحميل بيانات المريض:', error);
+                updatePatientInfo(); // استخدام البيانات الافتراضية
+            }
+        });
+
+        // تحديث معلومات المريض في الواجهة
+        function updatePatientInfo() {
+            document.getElementById('patientName').textContent = patientData.name;
+            document.getElementById('patientId').textContent = patientData.id;
+            document.getElementById('bloodGroup').textContent = patientData.bloodGroup;
+            document.getElementById('registrationDate').textContent = patientData.registrationDate;
+        }
+
+        // بدء العد التنازلي (24 ساعة من وقت التسجيل)
+        function startCountdown() {
+            // تعيين وقت التسجيل (الآن)
+            const registrationTime = new Date();
+            // إضافة 24 ساعة
+            const targetTime = new Date(registrationTime.getTime() + 24 * 60 * 60 * 1000);
+            
+            function updateCountdown() {
+                const now = new Date().getTime();
+                const distance = targetTime - now;
+                
+                // إذا انتهى الوقت
+                if (distance < 0) {
+                    document.getElementById('countdownDays').textContent = "0";
+                    document.getElementById('countdownHours').textContent = "0";
+                    document.getElementById('countdownMinutes').textContent = "0";
+                    document.getElementById('countdownSeconds').textContent = "0";
+                    return;
+                }
+                // حساب الأيام، الساعات، الدقائق والثواني
+                const days = Math.floor(distance / (1000 * 60 * 60 * 24));
+                const hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+                const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+                const seconds = Math.floor((distance % (1000 * 60)) / 1000);
+                
+                // تحديث العناصر
+                document.getElementById('countdownDays').textContent = days;
+                document.getElementById('countdownHours').textContent = hours;
+                document.getElementById('countdownMinutes').textContent = minutes;
+                document.getElementById('countdownSeconds').textContent = seconds;
+                
+                // تحديث كل ثانية
+                setTimeout(updateCountdown, 1000);
+           }
+           updateCountdown();
+        }
+
+        // إعداد تأثيرات الحركة
+        function setupAnimations() {
+            // تأثيرات للعناصر عند التمرير (إذا كانت الصفحة طويلة)
+            const observerOptions = {
+                threshold: 0.1,
+                rootMargin: '0px 0px -50px 0px'
+            };
+            
+            const observer = new IntersectionObserver(function(entries) {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('animated');
+                    }
+                });
+            }, observerOptions);
+            
+            // مراقبة العناصر
+            const elements = document.querySelectorAll('.feature-box, .patient-info-card, .countdown-container, .health-tips');
+            elements.forEach(element => {
+                observer.observe(element);
+            });
+        }
+
+        // دالة البحث عن طبيب
+        function findDoctor() {
+            // في التطبيق الحقيقي، هذا سينقل المستخدم لصفحة الأطباء
+            // هنا نعرض رسالة
+            alert('سيتم توجيهك إلى صفحة البحث عن الأطباء المتخصصين.');
+            
+            // تخزين حالة البحث الأخير
+            localStorage.setItem('lastAction', 'findDoctor');
+            
+            // في التطبيق الحقيقي:
+            // window.location.href = 'doctors.html';
+        }
+
+        // دالة للطباعة أو حفظ الملف الطبي
+        function printMedicalCard() {
+            const printContent = `
+                <div style="text-align: center; padding: 20px; font-family: 'Tajawal', sans-serif;">
+                    <h2 style="color: #2E8B57;">البطاقة الطبية - طبيبي</h2>
+                    <hr>
+                    <div style="text-align: right; margin: 20px;">
+                        <p><strong>اسم المريض:</strong> ${patientData.name}</p>
+                        <p><strong>رقم العضوية:</strong> ${patientData.id}</p>
+                        <p><strong>زمرة الدم:</strong> ${patientData.bloodGroup}</p>
+                        <p><strong>تاريخ التسجيل:</strong> ${patientData.registrationDate}</p>
+                        <p><strong>البريد الإلكتروني:</strong> ${patientData.email}</p>
+                        <p><strong>الهاتف:</strong> ${patientData.phone}</p>
+                    </div>
+                    </hr>
+                    <p style="font-size: 12px; color: #666;">
+                        هذه البطاقة صالحة للاستخدام في جميع مرافق "طبيبي"<br>
+                        تاريخ الإصدار: ${new Date().toLocaleDateString('ar-SA')}
+                    </p>
+                </div>
+                `
+            ;
+            
+            const printWindow = window.open('', '_blank');
+            printWindow.document.write(printContent);
+            printWindow.document.close();
+            printWindow.print();
+        }
+
+        // إضافة زر للطباعة (إضافي)
+        const printButton = document.createElement('button');
+        printButton.innerHTML = '<i class="fas fa-print"></i> طباعة البطاقة الطبية';
+        printButton.style.cssText = `
+            background: #f8f9fa;
+            color: #2E8B57;
+            border: 2px solid #2E8B57;
+            padding: 10px 20px;
+            border-radius: 8px;
+            margin-top: 15px;
+            cursor: pointer;
+            font-family: 'Tajawal', sans-serif;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        `;
+        printButton.onmouseover = function() {
+            this.style.background = '#2E8B57';
+            this.style.color = 'white';
+        };
+        printButton.onmouseout = function() {
+            this.style.background = '#f8f9fa';
+            this.style.color = '#2E8B57';
+        };
+        printButton.onclick = printMedicalCard;
+        
+        // إضافة زر الطباعة إلى قسم معلومات المريض
+        document.getElementById('patientInfoCard').appendChild(printButton);
+        // رسالة ترحيب في console
+  
+    </script>
+</body>
+</html>

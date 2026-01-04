@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>حجز موعد - طبيبي</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary-color: #2e8b57;
+            --secondary-color: #f4f7f6;
+            --text-color: #2d3436;
+            --white: #ffffff;
+            --shadow: 0 15px 35px rgba(0,0,0,0.1);
+        }
+        body {
+            font-family: 'Tajawal', sans-serif;
+            background-color: var(--secondary-color);
+            margin: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            padding: 20px;
+        }
+        .appointment-container {
+            background: var(--white);
+            padding: 40px;
+            border-radius: 30px;
+            box-shadow: var(--shadow);
+            width: 100%;
+            max-width: 550px;
+            position: relative;
+        }
+        .header {
+            text-align: center;
+            margin-bottom: 35px;
+        }
+        .header h2 {
+            color: var(--primary-color);
+            margin: 0;
+            font-size: 1.8rem;
+        }
+        .doctor-summary {
+            background: #f8f9fa;
+            padding: 15px;
+            border-radius: 15px;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 30px;
+            border: 1px solid #eee;
+        }
+        .doctor-summary img {
+            width: 60px;
+            height: 60px;
+            border-radius: 12px;
+            object-fit: cover;
+        }
+        .form-group {
+            margin-bottom: 20px;
+        }
+        label {
+            display: block;
+            margin-bottom: 10px;
+            font-weight: 600;
+            color: var(--text-color);
+        }
+        .input-wrapper {
+            position: relative;
+        }
+        .input-wrapper i {
+            position: absolute;
+            right: 15px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--primary-color);
+        }
+        input, select, textarea {
+            width: 100%;
+            padding: 14px 45px 14px 15px;
+            border: 2px solid #f0f0f0;
+            border-radius: 12px;
+            font-family: 'Tajawal', sans-serif;
+            font-size: 1rem;
+            box-sizing: border-box;
+            outline: none;
+            transition: all 0.3s;
+        }
+        input:focus, select:focus {
+            border-color: var(--primary-color);
+            background: #fff;
+        }
+        .btn-next {
+            width: 100%;
+            padding: 16px;
+            background-color: var(--primary-color);
+            color: var(--white);
+            border: none;
+            border-radius: 15px;
+            font-size: 1.1rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s;
+            margin-top: 10px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 10px;
+        }
+        .btn-next:hover {
+            background-color: #246d43;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(46, 139, 87, 0.3);
+        }
+        .back-btn {
+            display: block;
+            text-align: center;
+            margin-top: 25px;
+            color: var(--gray);
+            text-decoration: none;
+            font-weight: 500;
+        }
+    </style>
+</head>
+<body>
+
+<div class="appointment-container">
+    <div class="header">
+        <h2><i class="fas fa-calendar-check"></i> تفاصيل الحجز</h2>
+    </div>
+
+    <div class="doctor-summary" id="doctorSummary">
+        <!-- سيتم تعبئته برمجياً -->
+    </div>
+
+    <form id="appointmentForm">
+        <div class="form-group">
+            <label>اسم المريض الكامل</label>
+            <div class="input-wrapper">
+                <i class="fas fa-user"></i>
+                <input type="text" id="patientName" placeholder="أدخل اسمك كما في الهوية" required>
+            </div>
+        </div>
+
+        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 15px;">
+            <div class="form-group">
+                <label>تاريخ الموعد</label>
+                <div class="input-wrapper">
+                    <i class="fas fa-calendar-alt"></i>
+                    <input type="date" id="appointmentDate" required>
+                </div>
+            </div>
+            <div class="form-group">
+                <label>الوقت</label>
+                <div class="input-wrapper">
+                    <i class="fas fa-clock"></i>
+                    <select id="appointmentTime" required>
+                        <option value="">اختر الوقت</option>
+                        <option>09:00 ص</option>
+                        <option>10:30 ص</option>
+                        <option>01:00 م</option>
+                        <option>04:30 م</option>
+                    </select>
+                </div>
+            </div>
+        </div>
+
+        <div class="form-group">
+            <label>رقم الجوال</label>
+            <div class="input-wrapper">
+                <i class="fas fa-phone"></i>
+                <input type="tel" placeholder="05xxxxxxxx" required>
+            </div>
+        </div>
+
+        <button type="submit" class="btn-next">
+            الانتقال للدفع 
+            <i class="fas fa-chevron-left"></i>
+        </button>
+    </form>
+
+    <a href="doctor.html" class="back-btn"><i class="fas fa-arrow-right"></i> العودة لقائمة الأطباء</a>
+</div>
+
+<script>
+    const doctorData = JSON.parse(localStorage.getItem('selectedDoctor'));
+    
+    if (doctorData) {
+        document.getElementById('doctorSummary').innerHTML = `
+            <img src="${doctorData.image}" alt="${doctorData.name}">
+            <div>
+                <div style="font-weight: 700; color: #2d3436;">${doctorData.name}</div>
+                <div style="font-size: 0.85rem; color: var(--primary-color);">${doctorData.specialty}</div>
+                <div style="font-size: 0.9rem; font-weight: 700; margin-top: 5px;">رسوم الكشفية: ${doctorData.price} ريال</div>
+            </div>
+        `;
+    }
+
+    document.getElementById('appointmentForm').addEventListener('submit', function(e) {
+        e.preventDefault();
+        
+        // حفظ بيانات الحجز للانتقال لصفحة الدفع
+        const bookingDetails = {
+            patientName: document.getElementById('patientName').value,
+            date: document.getElementById('appointmentDate').value,
+            time: document.getElementById('appointmentTime').value,
+            doctor: doctorData
+        };
+        
+        localStorage.setItem('currentBooking', JSON.stringify(bookingDetails));
+        window.location.href = 'payment.html';
+    });
+</script>
+
+</body>
+</html>
